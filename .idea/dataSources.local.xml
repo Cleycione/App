@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="dataSourceStorageLocal" created-in="DB-253.29346.270">
+    <data-source name="postgres@localhost" uuid="78cd17ae-42d5-4071-8698-2cda2cdce447">
+      <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="POSTGRES" />
+      <secret-storage>master_key</secret-storage>
+      <user-name>petmatch</user-name>
+      <schema-mapping />
+    </data-source>
+  </component>
+</project>
