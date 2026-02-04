@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: petmatch-db
+    environment:
+      POSTGRES_DB: petmatch
+      POSTGRES_USER: petmatch
+      POSTGRES_PASSWORD: petmatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - petmatch_db:/var/lib/postgresql/data
+  app:
+    build: .
+    container_name: petmatch-api
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: petmatch
+      DB_USER: petmatch
+      DB_PASS: petmatch
+      JWT_ISSUER: petmatch
+      JWT_ACCESS_TTL_MIN: 30
+      JWT_REFRESH_TTL_DAYS: 30
+      UPLOAD_DIR: /data/uploads
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    volumes:
+      - petmatch_uploads:/data/uploads
+
+  adminer:
+    image: adminer:4
+    container_name: petmatch-adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+
+volumes:
+  petmatch_db:
+  petmatch_uploads:

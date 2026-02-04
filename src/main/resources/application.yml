@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: petmatch-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:petmatch}
+    username: ${DB_USER:petmatch}
+    password: ${DB_PASS:petmatch}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+logging:
+  level:
+    root: INFO
+    com.petmatch: DEBUG
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:petmatch}
+    access-ttl-min: ${JWT_ACCESS_TTL_MIN:30}
+    refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:30}
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+  geo:
+    default-radius-km: 10
